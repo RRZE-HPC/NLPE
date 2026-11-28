@@ -37,7 +37,7 @@
 #endif
 
 #define SIZE 100000000ull
-#define NTIMES 100
+#define NTIMES 50
 #define ARRAY_ALIGNMENT 64
 #define HLINE "----------------------------------------------------------------------------\n"
 

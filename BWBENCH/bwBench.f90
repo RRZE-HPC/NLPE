@@ -42,7 +42,7 @@ end module timer
 module constants
     implicit none
     integer(kind = 8), parameter :: ARRAYSIZE = 100000000
-    integer, parameter :: ntimes = 100
+    integer, parameter :: ntimes = 50
     integer, parameter :: sp = kind(0.0e0)
     integer, parameter :: dp = kind(0.0d0)
 end module constants

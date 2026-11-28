@@ -242,6 +242,7 @@ program bwBench
     !$    EXTERNAL omp_get_num_threads
 
     bytesPerWord = 8
+    N = ARRAYSIZE
 
     bytes(1) = 1 * bytesPerWord ! init
     bytes(2) = 2 * bytesPerWord ! copy

@@ -1,4 +1,4 @@
-!=======================================================================================
+ !=======================================================================================
 !
 !     Authors:   Jan Eitzinger (je), jan.eitzinger@fau.de
 !     Copyright (c) 2020 RRZE, University Erlangen-Nuremberg
@@ -52,10 +52,10 @@ program div
     sum = 0.d0
     S = getTimeStamp()
 
-    !DIR$ UNROLL= 32
+    !DIR$ UNROLL=8
     do i=1,N
-    x = (i-0.5d0)*delta_x
-    sum = sum + (4.d0 / (1.d0 + x * x))
+      x = (i-0.5d0)*delta_x
+      sum = sum + (4.d0 / (1.d0 + x * x))
     enddo
 
     E = getTimeStamp()

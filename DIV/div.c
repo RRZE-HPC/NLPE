@@ -49,7 +49,7 @@ int main (int argc, char** argv)
 
   S = getTimeStamp();
 
-  #pragma unroll(32)
+  #pragma unroll(8)
   for(int i=0; i<N; i++) {
      x = (i + 0.5) * delta_x;
      sum = sum + 4.0 / (1.0 + x * x);

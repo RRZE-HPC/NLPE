@@ -61,6 +61,7 @@ module solver
     
     do iter=1,rep
        !DEC$ nounroll_and_jam
+       !DEC$ noblock_loop
        do c=1,columns
           do r=1,rows
              Y(r) = Y(r) + A(r,c) * X(c)

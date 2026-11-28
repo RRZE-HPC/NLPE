@@ -55,6 +55,7 @@ double dmvm(
     S = getTimeStamp();
     for(int j=0; j<iter; j++) {
         #pragma nounroll_and_jam
+        #pragma noblock_loop
         for (int c=0; c<N_cols; c++) {
             for (int r=0; r<N_rows; r++) {
                 y[r] = y[r] + a[c*N_rows+r] * x[c];
