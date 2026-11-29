@@ -58,6 +58,7 @@ double dmvm(
         for(int j = 0; j < iter; j++) {
 #pragma omp parallel for reduction(+:y[0:N_rows])
 #pragma nounroll_and_jam
+            #pragma noblock_loop
             for (int c=0; c<N_cols; c++) {
                 for (int r=0; r<N_rows; r++) {
                 #pragma omp simd

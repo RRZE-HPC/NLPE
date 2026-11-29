@@ -68,6 +68,7 @@ double dmvm(
             int rbS = rb;
             int rbE = MIN((rb+RB),N_rows);
 #pragma nounroll_and_jam
+            #pragma noblock_loop
             for (int c=0; c<N_cols; c++) {
                 for (int r=rbS; r<rbE; r++) {
                     y[r] = y[r] + a[c*N_rows+r] * x[c];

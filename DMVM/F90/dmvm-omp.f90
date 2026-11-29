@@ -63,6 +63,7 @@ module solver
     do iter=1,rep
        !$omp do reduction(+:Y)
        !DEC$ nounroll_and_jam
+       !DEC$ noblock_loop
        do c=1,columns
           !$omp simd
           do r=1,rows

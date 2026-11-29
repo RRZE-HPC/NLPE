@@ -68,6 +68,7 @@ module solver
           be = min(bs+RB,rows)
           !$omp  do reduction(+:Y)
           !DEC$ nounroll_and_jam
+          !DEC$ noblock_loop
           do c=1,columns
              !$omp simd
              do r=bs,be
