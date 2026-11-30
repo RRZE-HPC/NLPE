@@ -70,7 +70,7 @@ contains
       real(kind=dp), allocatable, intent(inout) :: dst(:,:)
       integer :: i,j
 
-      !$OMP PARALLEL DO
+      !!$OMP PARALLEL DO
       do  j = 1, size_y
       do  i = 1, size_x
       dst(i,j) = src(i,j)
@@ -98,7 +98,7 @@ contains
                 real(kind=dp), parameter :: pi = 4.0d0*atan(1.0d0)
                 integer :: i, j
 
-                !$OMP PARALLEL DO
+                !!$OMP PARALLEL DO
                 do  j = 1, size_y
                 do  i = 1, size_x
                 ! call RANDOM_NUMBER (rnumber)
@@ -106,7 +106,7 @@ contains
                 end do
                 end do
 
-                !$OMP PARALLEL DO
+                !!$OMP PARALLEL DO
                 do  j = 1, size_y
                 do  i = 1, size_x
                 u_sine(i,j) = sin(pi * dble(i-1) * h_x) * sin(pi * dble(j-1) *h_y)
@@ -114,7 +114,7 @@ contains
                 end do
                 !print *,u_sine
 
-                !$OMP PARALLEL DO
+                !!$OMP PARALLEL DO
                 do  j = 1, size_y
                 do  i = 1, size_x
                 rhs_sine(i,j) = 2.d0 * pi * pi * sin(pi * dble(i-1) * h_x) * sin(pi * dble(j-1) *h_y)

@@ -113,7 +113,9 @@ void copyGrid(
     int size = (src->size_x * src->size_y);
     double* S = src->ptr;
     double* D = dst->ptr;
-
+    
+    // hehe
+    //#pragma omp parallel for
     for ( int i=0; i<size; i++) {
         D[i] = S[i];
     }
@@ -136,14 +138,14 @@ void init(gridType* x,
     unsigned int seed = 0;
 
     // initialize x
-    #pragma omp parallel for
+    //#pragma omp parallel for
     for ( int i=0; i<size; i++) {
         P[i] = i/(double)size; //rand_r(&seed)/(double) RAND_MAX;
     }
 
     P = u_sine->ptr;
     // initialize u_sine
-    #pragma omp parallel for
+    //#pragma omp parallel for
     for(int j=0; j<size_y; j++) {
         for(int i=0; i<size_x; i++) {
             P[j*size_x + i] =
@@ -154,7 +156,7 @@ void init(gridType* x,
 
     P = rhs_sine->ptr;
     // initialize rhs_sine
-    #pragma omp parallel for
+    //#pragma omp parallel for
     for(int j=0; j<size_y; j++) {
         for(int i=0; i<size_x; i++) {
             P[j*size_x + i] =
@@ -300,6 +302,7 @@ double CG( gridType* x,
         T(AXPBY) axpby(&p, 1.0, &r, alpha_1/alpha_0, &p);
         alpha_0 = alpha_1;
         printf("iter = %d, res = %.15e\n", iter, alpha_0);
+        fflush(stdout);
         ++iter;
     }
     E = getTimeStamp();
